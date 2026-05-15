@@ -1,0 +1,356 @@
+/* === TELA MATRIX === */
+#matrix-screen {
+    background: var(--bg-darker);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#matrix-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#intro-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: var(--spacing-xl);
+    animation: fadeIn 1s ease forwards;
+}
+
+/* === TÍTULO GLITCH === */
+.glitch-text {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900;
+    color: var(--matrix-green);
+    text-shadow: 
+        0 0 10px var(--matrix-green),
+        0 0 20px var(--matrix-green),
+        0 0 40px var(--matrix-green),
+        0 0 80px var(--matrix-green);
+    position: relative;
+    letter-spacing: 0.1em;
+    animation: glitch 2s infinite;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch-text::before {
+    animation: glitch-1 0.3s infinite;
+    color: var(--matrix-blue);
+    z-index: -1;
+}
+
+.glitch-text::after {
+    animation: glitch-2 0.3s infinite;
+    color: var(--matrix-red);
+    z-index: -2;
+}
+
+@keyframes glitch {
+    0%, 100% { text-shadow: 0 0 10px var(--matrix-green), 0 0 20px var(--matrix-green); }
+    25% { text-shadow: 0 0 15px var(--matrix-green), 0 0 30px var(--matrix-green); }
+    50% { text-shadow: 0 0 5px var(--matrix-green), 0 0 10px var(--matrix-green); }
+    75% { text-shadow: 0 0 20px var(--matrix-green), 0 0 40px var(--matrix-green); }
+}
+
+@keyframes glitch-1 {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-3px, 3px); }
+    40% { transform: translate(-3px, -3px); }
+    60% { transform: translate(3px, 3px); }
+    80% { transform: translate(3px, -3px); }
+}
+
+@keyframes glitch-2 {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(3px, -3px); }
+    40% { transform: translate(3px, 3px); }
+    60% { transform: translate(-3px, -3px); }
+    80% { transform: translate(-3px, 3px); }
+}
+
+/* === SUBTÍTULO === */
+.subtitle {
+    font-family: var(--font-retro);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--text-secondary);
+    margin-top: var(--spacing-md);
+    letter-spacing: 0.15em;
+}
+
+.typing-text {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid var(--matrix-green);
+    animation: 
+        typing 2s steps(40) forwards,
+        blink 0.7s step-end infinite;
+    width: 0;
+    display: inline-block;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* === CONTAINER DAS ESCOLHAS === */
+.choice-container {
+    display: flex;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* === PÍLULAS === */
+.pill-choice {
+    width: 280px;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    text-align: center;
+}
+
+.pill-choice::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.1;
+    transition: opacity var(--transition-normal);
+}
+
+.pill-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+/* Pílula Azul */
+.blue-pill {
+    background: linear-gradient(135deg, #001a33 0%, #003366 100%);
+    border: 2px solid var(--matrix-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.blue-pill::before {
+    background: var(--matrix-blue);
+}
+
+.blue-pill .pill-glow {
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.4) 0%, transparent 70%);
+}
+
+.blue-pill:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgba(0, 212, 255, 0.3),
+        0 0 60px rgba(0, 212, 255, 0.2);
+}
+
+.blue-pill:hover .pill-glow {
+    width: 400px;
+    height: 400px;
+}
+
+.blue-pill h2 {
+    color: var(--matrix-blue);
+}
+
+/* Pílula Vermelha */
+.red-pill {
+    background: linear-gradient(135deg, #1a0000 0%, #330000 100%);
+    border: 2px solid var(--matrix-red);
+    box-shadow: 0 0 20px rgba(255, 0, 64, 0.2);
+}
+
+.red-pill::before {
+    background: var(--matrix-red);
+}
+
+.red-pill .pill-glow {
+    background: radial-gradient(circle, rgba(255, 0, 64, 0.4) 0%, transparent 70%);
+}
+
+.red-pill:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgba(255, 0, 64, 0.3),
+        0 0 60px rgba(255, 0, 64, 0.2);
+}
+
+.red-pill:hover .pill-glow {
+    width: 400px;
+    height: 400px;
+}
+
+.red-pill h2 {
+    color: var(--matrix-red);
+}
+
+/* Conteúdo das pílulas */
+.pill-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pill-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.blue-pill .pill-icon {
+    color: var(--matrix-blue);
+}
+
+.red-pill .pill-icon {
+    color: var(--matrix-red);
+}
+
+.pill-choice h2 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.pill-choice p {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.pill-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* === BOTÃO TUTORIAL === */
+.tutorial-button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    transition: all var(--transition-normal);
+}
+
+.tutorial-button:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--matrix-green);
+    color: var(--matrix-green);
+}
+
+.tutorial-button svg {
+    fill: currentColor;
+}
+
+/* === EFEITO DE SELEÇÃO === */
+.pill-choice.selected {
+    animation: selectedPulse 0.5s ease;
+}
+
+@keyframes selectedPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* === CÓDIGO MATRIX CAINDO === */
+.matrix-code {
+    position: absolute;
+    font-family: var(--font-retro);
+    font-size: 1.2rem;
+    color: var(--matrix-green);
+    text-shadow: 0 0 10px var(--matrix-green);
+    animation: matrixFall linear infinite;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+@keyframes matrixFall {
+    0% {
+        transform: translateY(-100%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* === TRANSIÇÃO DE SAÍDA === */
+#matrix-screen.fade-out {
+    animation: matrixFadeOut 1.5s ease forwards;
+}
+
+@keyframes matrixFadeOut {
+    0% { opacity: 1; }
+    50% { 
+        opacity: 0.5;
+        filter: blur(5px);
+    }
+    100% { 
+        opacity: 0;
+        filter: blur(20px);
+    }
+}
+
+/* === RESPONSIVIDADE MATRIX === */
+@media (max-width: 768px) {
+    .choice-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .pill-choice {
+        width: 90%;
+        max-width: 300px;
+    }
+    
+    .glitch-text {
+        font-size: 2.5rem;
+    }
+}

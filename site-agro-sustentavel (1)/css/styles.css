@@ -1,0 +1,546 @@
+/* === RESET E VARIÁVEIS GLOBAIS === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cores principais */
+    --bg-dark: #0a0a0a;
+    --bg-darker: #050505;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --text-muted: #606060;
+    
+    /* Cores Matrix */
+    --matrix-green: #00ff41;
+    --matrix-green-dark: #003b00;
+    --matrix-blue: #00d4ff;
+    --matrix-red: #ff0040;
+    
+    /* Cores do jogo 2D */
+    --farm-green: #4a7c23;
+    --farm-brown: #8b4513;
+    --farm-gold: #ffd700;
+    --farm-sky: #87ceeb;
+    
+    /* Cores do jogo 3D */
+    --tech-cyan: #00ffff;
+    --tech-purple: #9d4edd;
+    --tech-orange: #ff6b35;
+    --tech-dark: #1a1a2e;
+    
+    /* Fontes */
+    --font-display: 'Orbitron', monospace;
+    --font-retro: 'VT323', monospace;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Espaçamentos */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    
+    /* Bordas */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+    
+    /* Transições */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+/* === TELAS === */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* === BOTÕES GENÉRICOS === */
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* === LAYOUT DO JOGO === */
+.game-layout {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.sidebar {
+    width: 280px;
+    height: 100%;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+}
+
+.sidebar-header {
+    text-align: center;
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid #333;
+}
+
+.sidebar-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--farm-gold);
+}
+
+.tech-header h3 {
+    color: var(--tech-cyan);
+}
+
+.money-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--farm-gold);
+}
+
+.tech-money {
+    color: var(--tech-cyan);
+}
+
+.coin-icon {
+    font-size: 1.3rem;
+}
+
+.sidebar-section {
+    padding: var(--spacing-sm) 0;
+}
+
+.sidebar-section h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 1px;
+}
+
+/* === ÁREA DO JOGO === */
+.game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: #111;
+}
+
+.game-hud {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-md);
+    background: rgba(0, 0, 0, 0.7);
+    border-bottom: 1px solid #333;
+}
+
+.game-hud > div {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+}
+
+.tech-hud > div {
+    border: 1px solid var(--tech-cyan);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+#game2d-canvas,
+#game3d-container {
+    flex: 1;
+    width: 100%;
+}
+
+#game3d-container {
+    position: relative;
+}
+
+#game3d-container canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* === FERRAMENTAS 2D === */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-sm);
+}
+
+.tool-btn {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2a2a2a;
+    border: 2px solid #444;
+    border-radius: var(--radius-md);
+    font-size: 1.5rem;
+    transition: all var(--transition-fast);
+}
+
+.tool-btn:hover {
+    background: #3a3a3a;
+    border-color: var(--farm-gold);
+}
+
+.tool-btn.active {
+    background: var(--farm-green);
+    border-color: var(--farm-gold);
+    box-shadow: 0 0 15px rgba(74, 124, 35, 0.5);
+}
+
+/* === LOJA DE SEMENTES === */
+.seeds-shop,
+.buildings-shop {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.seed-btn,
+.building-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.seed-btn:hover {
+    background: var(--farm-green);
+    border-color: var(--farm-gold);
+}
+
+.building-btn:hover {
+    background: var(--tech-dark);
+    border-color: var(--tech-cyan);
+}
+
+.seed-btn.selected,
+.building-btn.selected {
+    background: var(--farm-green);
+    border-color: var(--farm-gold);
+}
+
+.building-btn.selected {
+    background: var(--tech-purple);
+    border-color: var(--tech-cyan);
+}
+
+/* === INVENTÁRIO === */
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xs);
+    min-height: 80px;
+}
+
+.inventory-slot {
+    aspect-ratio: 1;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: 1.3rem;
+}
+
+.inventory-slot .count {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    font-size: 0.7rem;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+/* === MISSÕES === */
+.missions-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.mission-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+}
+
+.mission-item .mission-progress {
+    margin-left: auto;
+    color: var(--farm-gold);
+    font-weight: 600;
+}
+
+.tech-mission .mission-progress {
+    color: var(--tech-cyan);
+}
+
+/* === PAINEL DE ENERGIA (3D) === */
+.energy-panel {
+    padding: var(--spacing-sm);
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid var(--tech-cyan);
+    border-radius: var(--radius-md);
+}
+
+.energy-bar {
+    height: 12px;
+    background: #1a1a1a;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: var(--spacing-sm);
+}
+
+.energy-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--tech-cyan), var(--tech-purple));
+    transition: width var(--transition-normal);
+}
+
+.energy-sources {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+}
+
+.energy-source {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+/* === AUTOMAÇÃO (3D) === */
+.automation-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.automation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+/* Switch Toggle */
+.switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #333;
+    transition: var(--transition-fast);
+    border-radius: var(--radius-full);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: var(--transition-fast);
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--tech-cyan);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* === MODAL === */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0a 100%);
+    border: 1px solid var(--matrix-green);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 255, 65, 0.3);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.modal-close:hover {
+    color: var(--matrix-red);
+}
+
+/* === ANIMAÇÕES GLOBAIS === */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* === SCROLLBAR CUSTOMIZADA === */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 40vh;
+        border-right: none;
+        border-bottom: 1px solid #333;
+    }
+    
+    .game-layout {
+        flex-direction: column;
+    }
+    
+    .tools-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+}

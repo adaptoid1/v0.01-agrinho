@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho - Do Campo à Cidade: Cultivando o Futuro</title>
+    <meta name="description" content="Escolha seu caminho: fazenda tradicional ou tecnológica. Um jogo educativo sobre sustentabilidade.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/matrix.css">
+    <link rel="stylesheet" href="css/game2d.css">
+    <link rel="stylesheet" href="css/game3d.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=VT323&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- TELA MATRIX - INTRO -->
+    <div id="matrix-screen" class="screen active">
+        <canvas id="matrix-canvas"></canvas>
+        
+        <div id="intro-content" class="hidden">
+            <h1 class="glitch-text" data-text="AGRINHO">AGRINHO</h1>
+            <p class="subtitle typing-text">Do Campo à Cidade: Cultivando o Futuro</p>
+            
+            <div class="choice-container">
+                <div class="pill-choice blue-pill" id="blue-pill">
+                    <div class="pill-glow"></div>
+                    <div class="pill-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h2>Pílula Azul</h2>
+                    <p>Fazenda Tradicional</p>
+                    <span class="pill-desc">Agricultura clássica, clima natural, tradição do campo</span>
+                </div>
+                
+                <div class="pill-choice red-pill" id="red-pill">
+                    <div class="pill-glow"></div>
+                    <div class="pill-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+                        </svg>
+                    </div>
+                    <h2>Pílula Vermelha</h2>
+                    <p>Fazenda Tecnológica</p>
+                    <span class="pill-desc">Energia renovável, drones, agricultura do futuro</span>
+                </div>
+            </div>
+            
+            <button id="tutorial-btn" class="tutorial-button">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/>
+                </svg>
+                Tutorial / Ajuda
+            </button>
+        </div>
+    </div>
+
+    <!-- TELA DE LORE/HISTÓRIA -->
+    <div id="lore-screen" class="screen">
+        <div class="lore-container">
+            <div class="lore-content" id="lore-content">
+                <!-- Conteúdo será injetado via JS baseado na escolha -->
+            </div>
+            <button id="start-game-btn" class="start-button hidden">Iniciar Jornada</button>
+        </div>
+    </div>
+
+    <!-- TELA DO JOGO 2D -->
+    <div id="game2d-screen" class="screen">
+        <div class="game-layout">
+            <aside class="sidebar" id="sidebar-2d">
+                <div class="sidebar-header">
+                    <h3>Fazenda Tradicional</h3>
+                    <div class="money-display">
+                        <span class="coin-icon">🪙</span>
+                        <span id="agricoins">1000</span> Agricoins
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Ferramentas</h4>
+                    <div class="tools-grid" id="tools-2d">
+                        <button class="tool-btn active" data-tool="hoe" title="Enxada">
+                            <span class="tool-icon">⛏️</span>
+                        </button>
+                        <button class="tool-btn" data-tool="water" title="Regador">
+                            <span class="tool-icon">💧</span>
+                        </button>
+                        <button class="tool-btn" data-tool="seed" title="Sementes">
+                            <span class="tool-icon">🌱</span>
+                        </button>
+                        <button class="tool-btn" data-tool="harvest" title="Colher">
+                            <span class="tool-icon">🧺</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Inventário</h4>
+                    <div class="inventory-grid" id="inventory-2d">
+                        <!-- Itens do inventário -->
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Sementes</h4>
+                    <div class="seeds-shop" id="seeds-shop">
+                        <button class="seed-btn" data-seed="wheat" data-price="10">
+                            <span>🌾</span> Trigo - 10
+                        </button>
+                        <button class="seed-btn" data-seed="corn" data-price="15">
+                            <span>🌽</span> Milho - 15
+                        </button>
+                        <button class="seed-btn" data-seed="tomato" data-price="20">
+                            <span>🍅</span> Tomate - 20
+                        </button>
+                        <button class="seed-btn" data-seed="carrot" data-price="12">
+                            <span>🥕</span> Cenoura - 12
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Missões</h4>
+                    <div class="missions-list" id="missions-2d">
+                        <div class="mission-item">
+                            <span class="mission-icon">📋</span>
+                            <span class="mission-text">Plante 5 trigos</span>
+                            <span class="mission-progress">0/5</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="game-area">
+                <div class="game-hud">
+                    <div class="weather-display" id="weather-2d">
+                        <span class="weather-icon">☀️</span>
+                        <span class="weather-text">Ensolarado</span>
+                    </div>
+                    <div class="time-display" id="time-2d">
+                        <span class="time-icon">🕐</span>
+                        <span class="time-text">Dia 1 - 06:00</span>
+                    </div>
+                    <div class="season-display" id="season-2d">
+                        <span class="season-icon">🌸</span>
+                        <span class="season-text">Primavera</span>
+                    </div>
+                </div>
+                <canvas id="game2d-canvas"></canvas>
+            </main>
+        </div>
+    </div>
+
+    <!-- TELA DO JOGO 3D -->
+    <div id="game3d-screen" class="screen">
+        <div class="game-layout">
+            <aside class="sidebar" id="sidebar-3d">
+                <div class="sidebar-header tech-header">
+                    <h3>Fazenda Tech</h3>
+                    <div class="money-display tech-money">
+                        <span class="coin-icon">⚡</span>
+                        <span id="techcoins">1000</span> TechCoins
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Energia</h4>
+                    <div class="energy-panel" id="energy-panel">
+                        <div class="energy-bar">
+                            <div class="energy-fill" id="energy-fill" style="width: 50%"></div>
+                        </div>
+                        <div class="energy-sources">
+                            <div class="energy-source" data-source="solar">
+                                <span>☀️</span>
+                                <span id="solar-output">0 kW</span>
+                            </div>
+                            <div class="energy-source" data-source="wind">
+                                <span>💨</span>
+                                <span id="wind-output">0 kW</span>
+                            </div>
+                            <div class="energy-source" data-source="thermal">
+                                <span>🌡️</span>
+                                <span id="thermal-output">0 kW</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Construções</h4>
+                    <div class="buildings-shop" id="buildings-shop">
+                        <button class="building-btn" data-building="solar" data-price="500">
+                            <span>🔆</span> Painel Solar - 500
+                        </button>
+                        <button class="building-btn" data-building="wind" data-price="800">
+                            <span>🌀</span> Turbina Eólica - 800
+                        </button>
+                        <button class="building-btn" data-building="thermal" data-price="1200">
+                            <span>♨️</span> Gerador Térmico - 1200
+                        </button>
+                        <button class="building-btn" data-building="drone" data-price="300">
+                            <span>🤖</span> Drone Agrícola - 300
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Automação</h4>
+                    <div class="automation-panel" id="automation-panel">
+                        <div class="automation-item">
+                            <span>Irrigação Auto</span>
+                            <label class="switch">
+                                <input type="checkbox" id="auto-irrigation">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="automation-item">
+                            <span>Colheita Auto</span>
+                            <label class="switch">
+                                <input type="checkbox" id="auto-harvest">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Missões</h4>
+                    <div class="missions-list" id="missions-3d">
+                        <div class="mission-item tech-mission">
+                            <span class="mission-icon">⚡</span>
+                            <span class="mission-text">Gere 100 kW de energia</span>
+                            <span class="mission-progress">0/100</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="game-area">
+                <div class="game-hud tech-hud">
+                    <div class="weather-display" id="weather-3d">
+                        <span class="weather-icon">☀️</span>
+                        <span class="weather-text">Ensolarado</span>
+                    </div>
+                    <div class="efficiency-display" id="efficiency-3d">
+                        <span class="efficiency-icon">📊</span>
+                        <span class="efficiency-text">Eficiência: 75%</span>
+                    </div>
+                    <div class="drones-display" id="drones-3d">
+                        <span class="drones-icon">🤖</span>
+                        <span class="drones-text">Drones: 0</span>
+                    </div>
+                </div>
+                <div id="game3d-container"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- TELA DE TUTORIAL -->
+    <div id="tutorial-screen" class="screen">
+        <div class="tutorial-container">
+            <button class="close-tutorial" id="close-tutorial">&times;</button>
+            <h2>Como Jogar</h2>
+            
+            <div class="tutorial-tabs">
+                <button class="tab-btn active" data-tab="general">Geral</button>
+                <button class="tab-btn" data-tab="2d">Jogo 2D</button>
+                <button class="tab-btn" data-tab="3d">Jogo 3D</button>
+                <button class="tab-btn" data-tab="secrets">Segredos</button>
+            </div>
+            
+            <div class="tutorial-content">
+                <div class="tab-content active" id="tab-general">
+                    <h3>Bem-vindo ao Agrinho!</h3>
+                    <p>Este é um jogo educativo sobre agricultura sustentável. Você pode escolher entre dois caminhos:</p>
+                    <ul>
+                        <li><strong>Pílula Azul:</strong> Experimente a agricultura tradicional, com plantio manual, cuidado com animais e enfrentando as forças da natureza.</li>
+                        <li><strong>Pílula Vermelha:</strong> Descubra o futuro da agricultura com energia renovável, drones e automação inteligente.</li>
+                    </ul>
+                    <p>Ambos os jogos ensinam sobre sustentabilidade e a conexão entre o campo e a cidade.</p>
+                </div>
+                
+                <div class="tab-content" id="tab-2d">
+                    <h3>Fazenda Tradicional (2D)</h3>
+                    <ul>
+                        <li><strong>Enxada:</strong> Prepare a terra para plantar</li>
+                        <li><strong>Sementes:</strong> Compre e plante diferentes culturas</li>
+                        <li><strong>Regador:</strong> Mantenha suas plantas hidratadas</li>
+                        <li><strong>Colheita:</strong> Colete os frutos do seu trabalho</li>
+                    </ul>
+                    <p>Fique atento ao clima! Chuvas ajudam, mas tempestades podem destruir suas plantações.</p>
+                </div>
+                
+                <div class="tab-content" id="tab-3d">
+                    <h3>Fazenda Tecnológica (3D)</h3>
+                    <ul>
+                        <li><strong>Painéis Solares:</strong> Geram energia durante o dia</li>
+                        <li><strong>Turbinas Eólicas:</strong> Aproveitam a força do vento</li>
+                        <li><strong>Geradores Térmicos:</strong> Energia constante, mas mais cara</li>
+                        <li><strong>Drones:</strong> Automatizam plantio e colheita</li>
+                    </ul>
+                    <p>Gerencie sua energia sabiamente para maximizar a produção!</p>
+                </div>
+                
+                <div class="tab-content" id="tab-secrets">
+                    <h3>Easter Eggs</h3>
+                    <p>Existem segredos escondidos neste jogo inspirados em um famoso filme sobre viagens espaciais e o poder do amor...</p>
+                    <p class="hint">"Não vá gentilmente naquela boa noite..."</p>
+                    <p>Procure por padrões incomuns e mensagens codificadas. O tempo é relativo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE EASTER EGGS -->
+    <div id="easter-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="easter-content"></div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/matrix.js"></script>
+    <script src="js/lore.js"></script>
+    <script src="js/game2d.js"></script>
+    <script type="module" src="js/game3d.js"></script>
+    <script src="js/easter-eggs.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

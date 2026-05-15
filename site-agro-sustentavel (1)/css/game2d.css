@@ -1,0 +1,277 @@
+/* === ESTILOS DO JOGO 2D === */
+
+/* Canvas do Jogo */
+#game2d-canvas {
+    background: linear-gradient(180deg, 
+        #87CEEB 0%, 
+        #87CEEB 60%, 
+        #90EE90 60%, 
+        #228B22 100%
+    );
+    cursor: crosshair;
+}
+
+/* Estados do cursor */
+#game2d-screen[data-tool="hoe"] #game2d-canvas {
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><text y="20" font-size="20">⛏️</text></svg>') 16 16, crosshair;
+}
+
+#game2d-screen[data-tool="water"] #game2d-canvas {
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><text y="20" font-size="20">💧</text></svg>') 16 16, crosshair;
+}
+
+#game2d-screen[data-tool="seed"] #game2d-canvas {
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><text y="20" font-size="20">🌱</text></svg>') 16 16, crosshair;
+}
+
+#game2d-screen[data-tool="harvest"] #game2d-canvas {
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><text y="20" font-size="20">🧺</text></svg>') 16 16, crosshair;
+}
+
+/* HUD do Jogo 2D */
+#game2d-screen .game-hud {
+    background: linear-gradient(180deg, 
+        rgba(139, 69, 19, 0.9) 0%, 
+        rgba(101, 67, 33, 0.9) 100%
+    );
+    border-bottom: 3px solid #8B4513;
+}
+
+#game2d-screen .game-hud > div {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* Clima específico do 2D */
+.weather-display[data-weather="sunny"] .weather-icon { color: #FFD700; }
+.weather-display[data-weather="rainy"] .weather-icon { color: #4169E1; }
+.weather-display[data-weather="stormy"] .weather-icon { color: #8B0000; }
+.weather-display[data-weather="cloudy"] .weather-icon { color: #A9A9A9; }
+
+/* Estações */
+.season-display[data-season="spring"] .season-icon { color: #FF69B4; }
+.season-display[data-season="summer"] .season-icon { color: #FFD700; }
+.season-display[data-season="fall"] .season-icon { color: #FF8C00; }
+.season-display[data-season="winter"] .season-icon { color: #ADD8E6; }
+
+/* Animação de chuva overlay */
+.rain-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.rain-overlay.active {
+    opacity: 1;
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 4px,
+        rgba(174, 194, 224, 0.3) 4px,
+        rgba(174, 194, 224, 0.3) 5px
+    );
+    animation: rain 0.3s linear infinite;
+}
+
+@keyframes rain {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 40px; }
+}
+
+/* Notificações de ação */
+.action-notification {
+    position: absolute;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: var(--radius-md);
+    color: white;
+    font-size: 0.9rem;
+    pointer-events: none;
+    animation: floatUp 1.5s ease forwards;
+    z-index: 100;
+}
+
+.action-notification.success {
+    border: 1px solid var(--farm-green);
+    color: #90EE90;
+}
+
+.action-notification.error {
+    border: 1px solid #ff4444;
+    color: #ff6666;
+}
+
+.action-notification.coins {
+    border: 1px solid var(--farm-gold);
+    color: var(--farm-gold);
+    font-weight: bold;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
+
+/* Grid de plantação visual */
+.plot-highlight {
+    position: absolute;
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    animation: plotPulse 1s ease infinite;
+}
+
+@keyframes plotPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Tooltip de informação do plot */
+.plot-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid var(--farm-gold);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-sm);
+    color: white;
+    font-size: 0.8rem;
+    pointer-events: none;
+    z-index: 200;
+    white-space: nowrap;
+}
+
+.plot-tooltip::before {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid var(--farm-gold);
+}
+
+/* Animação de crescimento */
+.growth-indicator {
+    position: absolute;
+    width: 4px;
+    height: 0;
+    background: var(--farm-green);
+    animation: grow 0.5s ease forwards;
+}
+
+@keyframes grow {
+    to { height: 20px; }
+}
+
+/* Animação de colheita */
+.harvest-particle {
+    position: absolute;
+    font-size: 1.5rem;
+    pointer-events: none;
+    animation: harvestBounce 1s ease forwards;
+}
+
+@keyframes harvestBounce {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-30px) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.5);
+    }
+}
+
+/* Animal sprites container */
+.animal-container {
+    position: absolute;
+    animation: animalIdle 2s ease-in-out infinite;
+}
+
+@keyframes animalIdle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Indicador de dia/noite */
+.day-night-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    transition: background var(--transition-slow);
+}
+
+.day-night-overlay[data-time="dawn"] {
+    background: linear-gradient(180deg, 
+        rgba(255, 183, 77, 0.2) 0%, 
+        transparent 50%
+    );
+}
+
+.day-night-overlay[data-time="day"] {
+    background: transparent;
+}
+
+.day-night-overlay[data-time="dusk"] {
+    background: linear-gradient(180deg, 
+        rgba(255, 127, 80, 0.3) 0%, 
+        rgba(75, 0, 130, 0.2) 100%
+    );
+}
+
+.day-night-overlay[data-time="night"] {
+    background: rgba(0, 0, 30, 0.5);
+}
+
+/* Estrelas à noite */
+.stars-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+}
+
+.stars-overlay.visible {
+    opacity: 1;
+}
+
+/* Sidebar específica do 2D */
+#sidebar-2d {
+    background: linear-gradient(180deg, 
+        #2d1b0e 0%, 
+        #1a0f08 100%
+    );
+    border-right-color: #5c3d2e;
+}
+
+#sidebar-2d .sidebar-section h4 {
+    color: #d4a574;
+}
+
+#sidebar-2d .tool-btn.active {
+    background: #4a7c23;
+    border-color: #8fbc8f;
+}
